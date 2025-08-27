@@ -1,0 +1,23 @@
+
+<!doctype html>
+<html>
+<head>
+  <title>System Log Analyzer</title>
+</head>
+<body>
+  <h1>System Logs</h1>
+  <form method="get">
+    <input type="text" name="q" placeholder="Search message" value="{{ query or '' }}"/>
+    <button type="submit">Search</button>
+  </form>
+  <table border="1" cellpadding="5">
+    <tr><th>ID</th><th>CPU</th><th>Memory</th><th>Message</th><th>Timestamp</th></tr>
+    {% for log in logs %}
+      <tr>
+        <td>{{log.id}}</td><td>{{log.cpu}}</td><td>{{log.memory}}</td>
+        <td>{{log.message}}</td><td>{{log.timestamp}}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
